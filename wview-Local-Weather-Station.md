@@ -1,5 +1,5 @@
 #wview Local Weather Station
-After hour of research and many broken attempts finally I found some almost working code and adjusted it to read some XML from a local (in the same network as the hub) web page. The idea was to export XML from my [wview](http://www.wviewweather.com/) weather station and create a SmartThings device that could display the data. 
+After hour of research and many broken attempts finally I found some almost working code and adjusted it to read some XML from a local (in the same network as the hub) web page. The idea was to export XML from my [wview](http://www.wviewweather.com/) weather station and create a SmartThings device that could display the data.
 
 First I added a wview.xtx file to /etc/wview/html to actually export the XML. Then add the xtx to the html-templates.conf
 
@@ -56,5 +56,12 @@ wview.xtx is designed to produce yahoo! weather like XML so that it was easy to 
         </results>
     </query>
 
+Then it is important to understand the distinction between what runs in on the SmartThings servers and what on the local hub. See [local processing] (https://support.smartthings.com/hc/en-us/articles/209979766-Local-processing). Then there is a horribly confusing _man_ page for [hubAction] (http://docs.smartthings.com/en/latest/cloud-and-lan-connected-device-types-developers-guide/building-lan-connected-device-types/building-the-device-type.html). And finally I found some working code for a [DSC Alarm panel] (https://github.com/entrocode/SmartDSC/blob/master/devicetypes/DSCAlarmThing.groovy) (sadly I only have a serial port connected to my DSC panel).
+
+From that I could finally build my device handler.
+
+I have to say that converting degrees into compass direction was a bit of a challenge for a longtime "C" programmer muddling about with Groovy - but I eventually overcame it.
+
+I guess there is work to be done t improve the look of the actual display - but I never have been all that into UI code.
 
 
