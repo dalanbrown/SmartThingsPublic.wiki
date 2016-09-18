@@ -64,4 +64,4 @@ I have to say that converting degrees into compass direction was a bit of a chal
 
 I guess there is work to be done t improve the look of the actual display - but I never have been all that into UI code.
 
-
+[[https://github.com/dalanbrown/SmartThingsPublic/blob/master/images/local-weather-station.png|alt=local-weather-station]]
